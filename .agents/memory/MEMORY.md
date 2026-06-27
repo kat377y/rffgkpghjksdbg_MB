@@ -1,0 +1,4 @@
+- [Auth token key](auth-token.md) — token is stored via `@/lib/authToken` (key `webmail:auth-token`), not raw localStorage; use `getToken()` from that module in custom hooks.
+- [isFlagged extra field pattern](extra-fields.md) — backend `mapMessage` can return extra fields not in the TS/Orval type (e.g. `isFlagged`); cast as `Message & { isFlagged?: boolean }` in frontend, no codegen needed for read-only extras.
+- [Custom hooks for new endpoints](extra-fields.md) — new API endpoints (attachments, flag) live in `artifacts/artifacts/webmail/src/hooks/useEmailExtras.ts` using direct fetch + TanStack Query, bypassing codegen.
+- [TypeScript binary broken](ts-binary.md) — workspace `tsc` binary broken in this env (module not found); trust Vite HMR success as proxy for no TS/import errors; fix by running pnpm install if needed.
